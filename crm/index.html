@@ -114,7 +114,7 @@ main{max-width:760px;margin:0 auto;padding:12px}
 <script>
 (function(){
   'use strict';
-  var ACCOUNT='627352509', COMPANY='732338737';          // AGS only
+  var ACCOUNT='627352509', COMPANY='COM01a2398582077ea6b13459765ed9ab03';          // AGS only
   var API='https://api.callrail.com/v3/a/'+ACCOUNT;
   var TZ='America/Chicago';
   var STATUS={appt:{tag:'Appointment Set',label:'נקבעה פגישה',lead:'good_lead'},
@@ -163,14 +163,13 @@ main{max-width:760px;margin:0 auto;padding:12px}
   }
   function loadForms(){
     return pages('/form_submissions.json?company_id='+COMPANY+rangeQs()+'&fields='+FORM_FIELDS,'form_submissions')
-      .catch(function(e){if(e.status===401||e.status===403)throw e;return [];});
+      .catch(function(){return [];});   // form tracking may not be enabled on the plan
   }
   function tagNames(t){return (t||[]).map(function(x){return typeof x==='string'?x:(x&&x.name)||''}).filter(Boolean)}
   function statusOf(tags){for(var k in STATUS){if(tags.indexOf(STATUS[k].tag)>=0)return k}return ''}
 
   function norm(x,type){
     // hard filter: AGS company only
-    if(x.company_id&&String(x.company_id).replace(/\D/g,'')!==COMPANY&&String(x.company_id)!==COMPANY){ /* ids may be prefixed (COM...) - keep, server already filtered */ }
     var tags=tagNames(x.tags);
     return {type:type,id:x.id,time:x.start_time||x.submitted_at||x.created_at,
       name:x.customer_name||'',phone:x.customer_phone_number||'',fphone:x.formatted_customer_phone_number||x.customer_phone_number||'',
@@ -185,7 +184,8 @@ main{max-width:760px;margin:0 auto;padding:12px}
     $('notice').textContent='';
     var n=document.createElement('div');n.className='msg';n.textContent='טוען...';$('notice').appendChild(n);
     return Promise.all([loadCalls(),loadForms()]).then(function(r){
-      leads=r[0].map(function(c){return norm(c,'call')}).concat(r[1].map(function(f){return norm(f,'form')}));
+      var only=function(x){return !x.company_id||x.company_id===COMPANY};   // AGS only, double-checked client side
+      leads=r[0].filter(only).map(function(c){return norm(c,'call')}).concat(r[1].filter(only).map(function(f){return norm(f,'form')}));
       leads.sort(function(a,b){return new Date(b.time)-new Date(a.time)});
       $('notice').textContent='';
       $('sub').textContent='American Glass Solutions בלבד · עודכן '+new Date().toLocaleTimeString('he-IL',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});

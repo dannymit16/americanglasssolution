@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#15191f">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>AGS לידים</title>
 <style>
 :root{--bg:#f2f4f7;--card:#fff;--ink:#16191d;--muted:#667085;--line:#e3e7ee;--blue:#2f7dff;--blue-d:#1450d6;--green:#16a34a;--red:#dc2626;--amber:#d97706;--dark:#15191f}
@@ -137,6 +138,14 @@ main{max-width:760px;margin:0 auto;padding:12px}
 <script>
 (function(){
   'use strict';
+  var VERSION='2026-12-02.6';
+  // Self-update: GitHub Pages caches the page for a few minutes, so check for a newer build and reload once.
+  (function(){try{
+    fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var m=/var VERSION='([^']+)'/.exec(t);
+      if(m&&m[1]!==VERSION&&sessionStorage.getItem('ags_upd')!==m[1]){sessionStorage.setItem('ags_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));}
+    }).catch(function(){});
+  }catch(e){}})();
   var ACCOUNT='627352509', COMPANY='COM01a2398582077ea6b13459765ed9ab03';          // AGS only
   var API='https://api.callrail.com/v3/a/'+ACCOUNT;
   var TZ='America/Chicago';

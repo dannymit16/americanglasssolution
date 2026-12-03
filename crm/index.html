@@ -19,7 +19,7 @@ header small{display:block;color:#aab1bc;font-size:12.5px;font-weight:400}
 main{max-width:760px;margin:0 auto;padding:12px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:var(--card);border-radius:10px;padding:10px 6px;text-align:center;border:1px solid var(--line)}
-.stat b{display:block;font-size:22px}
+.stat b{display:block;font-size:20px;white-space:nowrap}
 .stat span{font-size:12px;color:var(--muted)}
 .stat.warn b{color:var(--red)}
 .bar{display:flex;gap:8px;margin-bottom:10px}
@@ -51,13 +51,20 @@ main{max-width:760px;margin:0 auto;padding:12px}
 .acts{display:flex;gap:8px;margin:10px 0}
 .call{flex:1;text-align:center;background:var(--green);color:#fff;border-radius:8px;padding:11px;font-weight:700;text-decoration:none}
 .rec{flex:none;background:#eef1f5;color:var(--ink);border-radius:8px;padding:11px 14px;text-decoration:none;font-size:14px}
-.status{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.status{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .status button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 4px;font-size:13.5px;cursor:pointer;color:var(--ink)}
 .status button.on{color:#fff;font-weight:700}
 .status button[data-s=appt].on{background:var(--blue);border-color:var(--blue)}
 .status button[data-s=sold].on{background:var(--green);border-color:var(--green)}
 .status button[data-s=lost].on{background:var(--amber);border-color:var(--amber)}
-.status button[data-s=junk].on{background:#667085;border-color:#667085}
+.status button[data-s=noappt].on{background:#667085;border-color:#667085}
+.lead.s-noappt{border-inline-start-color:#667085}
+.amount{display:flex;gap:6px;margin-top:8px;align-items:center}
+.amount span{font-size:14px;color:var(--muted)}
+.amount input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;direction:ltr}
+.amount button{flex:none;border:0;background:var(--green);color:#fff;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}
+.junk{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;margin-top:8px;padding:4px 0}
+.val{font-weight:700;color:var(--green)}
 .note{display:flex;gap:6px;margin-top:8px}
 .note textarea{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:9px;resize:vertical}
 .note button{flex:none;border:0;background:var(--dark);color:#fff;border-radius:8px;padding:0 14px;cursor:pointer}
@@ -117,8 +124,10 @@ main{max-width:760px;margin:0 auto;padding:12px}
     <button class="tab" data-f="missed" type="button">לא נענו</button>
     <button class="tab" data-f="new" type="button">ללא סטטוס</button>
     <button class="tab" data-f="appt" type="button">נקבעה פגישה</button>
+    <button class="tab" data-f="noappt" type="button">לא נקבעה פגישה</button>
     <button class="tab" data-f="sold" type="button">נסגר</button>
     <button class="tab" data-f="lost" type="button">לא נסגר</button>
+    <button class="tab" data-f="junk" type="button">ספאם</button>
     <button class="tab" data-f="form" type="button">טפסים</button>
   </div>
   <div id="notice"></div>
@@ -132,9 +141,11 @@ main{max-width:760px;margin:0 auto;padding:12px}
   var API='https://api.callrail.com/v3/a/'+ACCOUNT;
   var TZ='America/Chicago';
   var STATUS={appt:{tag:'Appointment Set',label:'נקבעה פגישה',lead:'good_lead'},
-              sold:{tag:'Sold',label:'נסגר',lead:'good_lead'},
-              lost:{tag:'Not Sold',label:'לא נסגר',lead:'good_lead'},
-              junk:{tag:'Not a Lead',label:'לא רלוונטי',lead:'not_a_lead'}};
+              noappt:{tag:'No Appointment',label:'לא נקבעה פגישה',lead:''},
+              sold:{tag:'Sold',label:'ליד נסגר',lead:'good_lead'},
+              lost:{tag:'Not Sold',label:'ליד לא נסגר',lead:'good_lead'},
+              junk:{tag:'Not a Lead',label:'לא רלוונטי / ספאם',lead:'not_a_lead'}};
+  var MAIN=['appt','noappt','sold','lost'];
   var CRM_TAGS=Object.keys(STATUS).map(function(k){return STATUS[k].tag});
   var CALL_FIELDS_FULL='company_id,source,source_name,keywords,medium,campaign,landing_page_url,gclid,utm_source,utm_medium,utm_campaign,utm_term,lead_status,tags,note,value,first_call,formatted_customer_phone_number,formatted_duration';
   var CALL_FIELDS_SAFE='company_id,source,keywords,campaign,landing_page_url,gclid,lead_status,tags,note,first_call';
@@ -244,7 +255,8 @@ main{max-width:760px;margin:0 auto;padding:12px}
     $('st-all').textContent=real.length;
     $('st-missed').textContent=leads.filter(function(l){return l.type==='call'&&!l.answered&&!l.status}).length;
     $('st-appt').textContent=leads.filter(function(l){return l.status==='appt'}).length;
-    $('st-sold').textContent=leads.filter(function(l){return l.status==='sold'}).length;
+    var sold=leads.filter(function(l){return l.status==='sold'});var tot=sold.reduce(function(a,l){return a+(parseFloat(String(l.value||'').replace(/[^0-9.]/g,''))||0)},0);
+    $('st-sold').textContent=sold.length+(tot>0?' · $'+Math.round(tot).toLocaleString('en-US'):'');
     var list=$('list');list.textContent='';
     var shown=leads.filter(match);
     if(!shown.length){list.appendChild(el('div','msg','אין לידים להצגה בטווח ובסינון הזה.'));return;}
@@ -272,17 +284,29 @@ main{max-width:760px;margin:0 auto;padding:12px}
     if(l.rec&&/^https:\/\//.test(l.rec)){var r=el('a','rec','הקלטה');r.href=l.rec;r.target='_blank';r.rel='noopener';a.appendChild(r)}
     if(a.childNodes.length)c.appendChild(a);
     var st=el('div','status');
-    Object.keys(STATUS).forEach(function(k){
+    MAIN.forEach(function(k){
       var bt=el('button',l.status===k?'on':'',STATUS[k].label);bt.type='button';bt.setAttribute('data-s',k);
       bt.addEventListener('click',function(){setStatus(l,l.status===k?'':k,saved)});
       st.appendChild(bt);
     });
     c.appendChild(st);
+    if(l.status==='sold'){
+      var am=el('div','amount');am.appendChild(el('span',null,'סכום העסקה $'));
+      var ai=el('input');ai.type='number';ai.min='0';ai.step='1';ai.inputMode='decimal';ai.placeholder='0';ai.setAttribute('aria-label','סכום העסקה בדולרים');
+      var cur=parseFloat(String(l.value||'').replace(/[^0-9.]/g,''));if(cur>0)ai.value=cur;
+      var ab=el('button',null,'שמור סכום');ab.type='button';
+      ab.addEventListener('click',function(){var n=parseFloat(ai.value);if(!(n>=0)){saved.className='saved err';saved.textContent='צריך להזין סכום';return;}
+        saveLead(l,{value:'$'+n.toFixed(2)},saved).then(function(){l.value='$'+n.toFixed(2)}).catch(function(){})});
+      am.appendChild(ai);am.appendChild(ab);c.appendChild(am);
+    }
     var nt=el('div','note');var ta=el('textarea');ta.placeholder='הערה על הליד';ta.value=l.note;ta.setAttribute('aria-label','הערה');
     var sb=el('button',null,'שמור');sb.type='button';
     sb.addEventListener('click',function(){saveLead(l,{note:ta.value},saved).then(function(){l.note=ta.value})});
     nt.appendChild(ta);nt.appendChild(sb);c.appendChild(nt);
     var saved=el('div','saved');c.appendChild(saved);
+    var jk=el('button','junk',l.status==='junk'?'בטל סימון ספאם':'סמן כלא רלוונטי / ספאם');jk.type='button';
+    jk.addEventListener('click',function(){setStatus(l,l.status==='junk'?'':'junk',saved)});
+    c.appendChild(jk);
     return c;
   }
   function path(l){return (l.type==='form'?'/form_submissions/':'/calls/')+encodeURIComponent(l.id)+'.json'}
@@ -300,7 +324,7 @@ main{max-width:760px;margin:0 auto;padding:12px}
     var tags=l.tags.filter(function(t){return CRM_TAGS.indexOf(t)<0});
     if(k)tags.push(STATUS[k].tag);
     var body={tags:tags,append_tags:false};
-    if(k)body.lead_status=STATUS[k].lead;
+    if(k&&STATUS[k].lead)body.lead_status=STATUS[k].lead;
     saveLead(l,body,savedEl).then(function(){l.tags=tags;l.status=k;render()}).catch(function(){});
   }
 

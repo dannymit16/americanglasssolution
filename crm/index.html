@@ -9,7 +9,6 @@
 <title>AGS CRM</title>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AGS CRM">
@@ -93,6 +92,14 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
 .lead{border-inline-start:5px solid var(--line)}
 .tab{border-color:transparent}
 #login{border-color:transparent;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.foot{margin-top:22px;text-align:center}
+.foot #pair{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer}
+#pairbox{background:#fff;border-radius:14px;padding:16px;margin:12px auto 0;max-width:340px}
+#pairbox p{font-size:14px;color:var(--muted);margin-bottom:10px}
+#pairbox p.warn{color:var(--red);margin:10px 0 0}
+#qr img,#qr svg{width:100%;height:auto;display:block}
+.foot .lnk{display:block;margin:18px auto 0;background:none;border:0;color:#8a94a8;font-size:13px;text-decoration:underline;cursor:pointer}
+#a2hs{position:fixed;inset-inline:10px;bottom:14px;z-index:20;background:#16a34a;color:#fff;border-radius:12px;padding:14px;font-size:15px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .hide{display:none!important}
 </style>
 </head>
@@ -100,7 +107,7 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
 <header><div class="hrow">
   <img src="icon-180.png" alt="AGS CRM" style="width:46px;height:46px;border-radius:11px;flex:none">
   <h1 style="flex:1;min-width:0">AGS לידים<small id="sub">American Glass Solutions בלבד</small></h1>
-  <div style="display:flex;gap:6px;flex:none"><button class="hbtn" id="refresh" type="button">רענן</button> <button class="hbtn" id="logout" type="button">יציאה</button></div>
+  <div style="display:flex;gap:6px;flex:none"><button class="hbtn" id="refresh" type="button">רענן</button></div>
 </div></header>
 
 <section id="login" class="hide">
@@ -150,12 +157,23 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
   </div>
   <div id="notice"></div>
   <div id="list"></div>
+  <div class="foot">
+    <button id="pair" type="button">חבר טלפון / מכשיר נוסף</button>
+    <div id="pairbox" class="hide">
+      <p>סרוק עם מצלמת הטלפון. הטלפון יתחבר לבד, בלי להקליד מפתח.</p>
+      <div id="qr"></div>
+      <p class="warn">הקוד הזה שווה למפתח שלך. אל תצלם ואל תשלח אותו לאף אחד.</p>
+    </div>
+    <button id="logout" type="button" class="lnk">נתק את המכשיר הזה</button>
+  </div>
 </main>
+<div id="a2hs" class="hide">מחובר ✓ &nbsp;עכשיו לחץ על כפתור השיתוף ובחר "הוסף למסך הבית". האפליקציה תישאר מחוברת.</div>
 
+<script src="qrcode.js"></script>
 <script>
 (function(){
   'use strict';
-  var VERSION='2026-12-02.9';
+  var VERSION='2026-12-02.10';
   function lpParam(u,k){try{var v=new URL(u).searchParams.get(k)||'';return /^\{/.test(v)?'':v;}catch(e){return '';}}
   // Self-update: GitHub Pages caches the page for a few minutes, so check for a newer build and reload once.
   (function(){try{
@@ -365,7 +383,21 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
     var k=$('key').value.trim();if(!k){$('loginmsg').textContent='צריך להדביק מפתח.';return;}
     setKey(k);$('key').value='';start();
   });
-  $('logout').addEventListener('click',function(){clearKey();clearInterval(timer);leads=[];start()});
+  var lo=$('logout'),loArmed=0;
+  lo.addEventListener('click',function(){
+    if(!loArmed){loArmed=1;lo.textContent='לחץ שוב כדי לנתק (תצטרך לחבר מחדש)';setTimeout(function(){loArmed=0;lo.textContent='נתק את המכשיר הזה'},4000);return;}
+    clearKey();try{history.replaceState(null,'',location.pathname)}catch(e){}clearInterval(timer);leads=[];location.reload();
+  });
+  $('pair').addEventListener('click',function(){
+    var box=$('pairbox');if(!box.classList.contains('hide')){box.classList.add('hide');$('qr').innerHTML='';return;}
+    try{var q=qrcode(0,'M');q.addData(location.origin+location.pathname+'#k='+encodeURIComponent(getKey()));q.make();$('qr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});box.classList.remove('hide');}
+    catch(e){$('qr').textContent='לא הצלחתי ליצור קוד.';box.classList.remove('hide');}
+  });
+  (function(){var m=/[#&]k=([^&]+)/.exec(location.hash);if(!m)return;
+    try{setKey(decodeURIComponent(m[1]))}catch(e){return}
+    var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+    if(!standalone){$('a2hs').classList.remove('hide');setTimeout(function(){$('a2hs').classList.add('hide')},60000);}
+  })();
   $('refresh').addEventListener('click',load);
   function onRange(){
     var v=$('range').value;try{localStorage.setItem('ags_range',v)}catch(e){}

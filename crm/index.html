@@ -138,7 +138,8 @@ main{max-width:760px;margin:0 auto;padding:12px}
 <script>
 (function(){
   'use strict';
-  var VERSION='2026-12-02.6';
+  var VERSION='2026-12-02.7';
+  function lpParam(u,k){try{var v=new URL(u).searchParams.get(k)||'';return /^\{/.test(v)?'':v;}catch(e){return '';}}
   // Self-update: GitHub Pages caches the page for a few minutes, so check for a newer build and reload once.
   (function(){try{
     fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
@@ -225,7 +226,7 @@ main{max-width:760px;margin:0 auto;padding:12px}
       answered:type==='form'?true:(x.answered===true||x.answered==='true'),voicemail:!!x.voicemail,
       duration:x.formatted_duration||(x.duration!=null?(Math.floor(x.duration/60)+':'+('0'+(x.duration%60)).slice(-2)):''),
       first:x.first_call,source:x.source_name||x.source||'',campaign:x.campaign||x.utm_campaign||'',
-      keyword:x.keywords||x.utm_term||'',landing:x.landing_page_url||x.form_url||'',gclid:x.gclid||'',
+      keyword:x.keywords||x.utm_term||lpParam(x.landing_page_url,'kw')||'',landing:x.landing_page_url||x.form_url||'',gclid:x.gclid||'',
       rec:x.recording_player||'',note:x.note||'',tags:tags,status:statusOf(tags),form:x.form_data||null,value:x.value||''};
   }
   function load(){

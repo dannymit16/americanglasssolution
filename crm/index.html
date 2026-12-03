@@ -173,13 +173,13 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
 <script>
 (function(){
   'use strict';
-  var VERSION='2026-12-02.10';
+  var VERSION='2026-12-02.11';
   function lpParam(u,k){try{var v=new URL(u).searchParams.get(k)||'';return /^\{/.test(v)?'':v;}catch(e){return '';}}
   // Self-update: GitHub Pages caches the page for a few minutes, so check for a newer build and reload once.
   (function(){try{
     fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
       var m=/var VERSION='([^']+)'/.exec(t);
-      if(m&&m[1]!==VERSION&&sessionStorage.getItem('ags_upd')!==m[1]){sessionStorage.setItem('ags_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));}
+      if(m&&m[1]!==VERSION&&sessionStorage.getItem('ags_upd')!==m[1]){sessionStorage.setItem('ags_upd',m[1]);location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash);}
     }).catch(function(){});
   }catch(e){}})();
   var ACCOUNT='627352509', COMPANY='COM01a2398582077ea6b13459765ed9ab03';          // AGS only

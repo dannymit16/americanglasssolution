@@ -76,8 +76,9 @@ header{position:sticky;top:0;z-index:50;background:var(--dark);border-bottom:1px
 
 /* HERO */
 .hero{position:relative;background:var(--dark);color:#fff;padding:48px 0 70px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,25,31,.96) 0%,rgba(21,25,31,.86) 55%,rgba(21,25,31,.72) 100%),url(../images/hero-main.webp) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,25,31,.96) 0%,rgba(21,25,31,.86) 55%,rgba(21,25,31,.72) 100%),var(--hero-img,url(../images/hero-main.webp)) center/cover}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.hero .wrap>*{min-width:0}
 .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:500;margin:0 8px 10px 0}
 .pill b{color:var(--gold)}
 .stars{color:var(--gold);letter-spacing:2px}
@@ -264,6 +265,7 @@ footer .ph{font-family:var(--hd);font-weight:800;font-size:26px;color:#fff;displ
   .logo img{height:46px;width:46px}
   .hbar{height:62px}
   .hero{padding:30px 0 50px}
+  .hero h1 span{white-space:normal}
   .checks{grid-template-columns:1fr}
   .hero-cta .btn{width:100%}
   .vcard,.grid3,.rgrid,.ogrid,.why4{grid-template-columns:1fr}
@@ -276,6 +278,10 @@ footer .ph{font-family:var(--hd);font-weight:800;font-size:26px;color:#fff;displ
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+(function(){ if(/[?&](s|kw)=/.test(location.search)) document.documentElement.className+=' lp-pending'; })();
+</script>
+<style>.lp-pending .hero h1,.lp-pending .hero .desc,.lp-pending .hero .checks{visibility:hidden}</style>
 </head>
 <body>
 
@@ -298,15 +304,15 @@ footer .ph{font-family:var(--hd);font-weight:800;font-size:26px;color:#fff;displ
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero" id="lp-hero">
   <div class="wrap">
     <div>
       <span class="pill"><span class="stars">★★★★★</span> Rated 4.8 Stars on Google</span>
       <span class="pill blue"><svg class="ico"><use href="#i-clock"/></svg> Free Estimates · <b>Same-Day Service</b></span>
-      <h1><span>Dallas‑Fort Worth</span>Window &amp; Glass Repair</h1>
+      <h1><span>Dallas‑Fort Worth</span><b id="lp-h1" style="font-weight:inherit">Window &amp; Glass Repair</b></h1>
       <p class="sub">Serving Dallas, Plano, Richardson, McKinney, Garland and nearby DFW cities</p>
-      <p class="desc">Fast, honest glass repair and replacement across the Dallas–Fort Worth area. Licensed and insured technicians, upfront flat-rate pricing and same-day service.</p>
-      <ul class="checks">
+      <p class="desc" id="lp-desc">Fast, honest glass repair and replacement across the Dallas–Fort Worth area. Licensed and insured technicians, upfront flat-rate pricing and same-day service.</p>
+      <ul class="checks" id="lp-checks">
         <li><span class="ck"><svg><use href="#i-check"/></svg></span>Broken &amp; Cracked Windows</li>
         <li><span class="ck"><svg><use href="#i-check"/></svg></span>Foggy Double-Pane Glass</li>
         <li><span class="ck"><svg><use href="#i-check"/></svg></span>Sliding Patio Door Glass</li>
@@ -333,6 +339,9 @@ footer .ph{font-family:var(--hd);font-weight:800;font-size:26px;color:#fff;displ
       <input type="hidden" name="subject" value="New AGS Lead - Glass Repair Landing Page">
       <input type="hidden" name="from_name" value="AGS Landing Page">
       <input type="hidden" name="redirect" value="https://americanglasssolution.com/pages/estimate-thank-you.html">
+      <input type="hidden" name="lp_category" class="lp-f-cat" value="general">
+      <input type="hidden" name="keyword" class="lp-f-kw" value="">
+      <input type="hidden" name="gclid" class="lp-f-gclid" value="">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="fgrid">
         <div><label for="f1n">Full name</label><input id="f1n" name="name" placeholder="Full Name *" autocomplete="name" required></div>
@@ -425,10 +434,10 @@ footer .ph{font-family:var(--hd);font-weight:800;font-size:26px;color:#fff;displ
   <div class="wrap">
     <div class="center">
       <p class="eyebrow">What We Fix</p>
-      <h2>Glass Problems We Fix Every Day</h2>
-      <p class="lead">Whatever happened to your glass, our technicians measure it quickly and give you a clear price before any work begins.</p>
+      <h2 id="lp-fix-h">Glass Problems We Fix Every Day</h2>
+      <p class="lead" id="lp-fix-lead">Whatever happened to your glass, our technicians measure it quickly and give you a clear price before any work begins.</p>
     </div>
-    <div class="grid3">
+    <div class="grid3" id="lp-fix-grid">
       <div class="fx"><span class="num">01</span><h3>Broken or Shattered Window</h3><p>Baseball, storm, break-in or lawn mower rock. We secure the opening and replace the glass, often the same day.</p></div>
       <div class="fx"><span class="num">02</span><h3>Cracked Glass</h3><p>A crack spreads with heat and cold. We replace just the glass pane, so you keep your existing window frame.</p></div>
       <div class="fx"><span class="num">03</span><h3>Foggy Double-Pane Windows</h3><p>Moisture between the panes means a failed seal. A new insulated glass unit restores the clear view and the insulation.</p></div>
@@ -540,6 +549,9 @@ footer .ph{font-family:var(--hd);font-weight:800;font-size:26px;color:#fff;displ
       <input type="hidden" name="subject" value="New AGS Lead - Glass Repair Landing Page (bottom form)">
       <input type="hidden" name="from_name" value="AGS Landing Page">
       <input type="hidden" name="redirect" value="https://americanglasssolution.com/pages/estimate-thank-you.html">
+      <input type="hidden" name="lp_category" class="lp-f-cat" value="general">
+      <input type="hidden" name="keyword" class="lp-f-kw" value="">
+      <input type="hidden" name="gclid" class="lp-f-gclid" value="">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="fgrid">
         <div><label for="f2n">Full name</label><input id="f2n" name="name" placeholder="Full Name *" autocomplete="name" required></div>
@@ -612,6 +624,70 @@ footer .ph{font-family:var(--hd);font-weight:800;font-size:26px;color:#fff;displ
 </div>
 
 <script>
+// ---- Dynamic content by category (?s=) and keyword (?kw=) ----
+(function(){
+  var IMG='../images/';
+  var V={
+    window:{h1:'Broken Window Repair',title:'Broken Window Repair in Dallas–Fort Worth, TX | American Glass Solutions',img:'broken-window.webp',service:'Broken Window Repair',
+      desc:'Broken or cracked window? We replace the glass in your existing frame, often the same day. Licensed and insured technicians, upfront flat-rate pricing.',
+      checks:['Broken & Shattered Windows','Cracked Window Glass','Single & Double Pane','Glass-Only Replacement','Tempered Safety Glass','Home & Business Windows'],
+      fixH:'Window Problems We Fix Every Day',fixLead:'Whatever happened to your window, our technicians measure it quickly and give you a clear price before any work begins.',
+      fix:[['Shattered Window','Baseball, storm, break-in or lawn mower rock. We secure the opening and replace the glass, often the same day.'],['Cracked Glass','A crack spreads with heat and cold. We replace just the pane, so you keep your existing window frame.'],['Double-Pane Windows','Broken insulated units replaced with a new sealed unit sized to your window.'],['Single-Pane Windows','Older single-pane glass cut to size and re-glazed in the original sash.'],['Safety Glass Locations','Tempered glass installed where code requires it, like near doors and in bathrooms.'],['Rental & Business Windows','Fast turnarounds for landlords, property managers and storefronts.']]},
+    foggy:{h1:'Foggy Window Glass Replacement',title:'Foggy Double-Pane Window Glass Replacement in DFW | American Glass Solutions',img:'low-e-glass.webp',service:'Foggy / Double-Pane Glass',
+      desc:'Fog or moisture between the panes means the seal failed. We replace just the glass unit, not the whole window, and restore a clear view.',
+      checks:['Foggy & Cloudy Windows','Failed Window Seals','Moisture Between Panes','Glass-Only Replacement','Low-E Energy Glass','Keep Your Existing Frames'],
+      fixH:'Foggy Window Problems We Fix',fixLead:'We measure the glass unit, order the exact size and install it in your existing frame.',
+      fix:[['Fog Between the Panes','Condensation you cannot wipe off means the seal is gone. A new insulated unit fixes it.'],['Cloudy or Hazy Glass','Mineral haze inside the unit is permanent. Replacing the unit restores the clear view.'],['Failed Seals','A broken seal lets the insulating gas out and humid air in. The new unit is factory sealed.'],['Hot Rooms & High Bills','Failed units lose their insulation. Low-E glass helps keep Texas heat outside.'],['Glass-Only Replacement','If the frame is in good shape, replacing only the glass costs far less than a new window.'],['Whole-House Quotes','Several foggy windows? We measure them all in one visit and quote them together.']]},
+    patio:{h1:'Sliding Glass Door Repair',title:'Sliding Patio Door Glass Repair in Dallas–Fort Worth, TX | American Glass Solutions',img:'house-new-windows.webp',service:'Sliding Patio Door Glass',
+      desc:'Shattered or cracked patio door? We replace sliding door glass with tempered safety glass sized to your door, often the same day.',
+      checks:['Shattered Patio Door Glass','Cracked Sliding Door Panels','Tempered Safety Glass','Foggy Patio Door Glass','French Door Glass','Fixed & Sliding Panels'],
+      fixH:'Patio Door Problems We Fix',fixLead:'We measure the panel, bring the right tempered glass and secure your home fast.',
+      fix:[['Shattered Door Glass','Tempered glass breaks into small pieces. We clean up and replace the panel.'],['Cracked Panel','A cracked sliding panel can fail suddenly. We replace it before it does.'],['Foggy Patio Door','Moisture between the panes of a patio door is a failed seal. We replace the glass unit.'],['Fixed Side Panel','The stationary panel is replaced the same way, matched to the sliding side.'],['French Door Glass','Single lites and full panels replaced in French and hinged patio doors.'],['Pet & Storm Damage','Impact damage from pets, hail or debris repaired with new safety glass.']]},
+    door:{h1:'Front Door Glass Repair',title:'Front Door & Sidelight Glass Repair in Dallas–Fort Worth, TX | American Glass Solutions',img:'customer-handshake.webp',service:'Front Door / Sidelight Glass',
+      desc:'Broken glass in your front door or sidelight? We replace door glass inserts and sidelights and secure your entry fast.',
+      checks:['Front Door Glass Inserts','Sidelight Glass','Decorative & Privacy Glass','Tempered Safety Glass','Entry Door Glass Replacement','Break-In Damage'],
+      fixH:'Door Glass Problems We Fix',fixLead:'We measure the opening, match the glass and get your entry secure again.',
+      fix:[['Broken Door Insert','Cracked or shattered glass inserts replaced in your existing door.'],['Sidelight Glass','Narrow side panels next to the door replaced with tempered safety glass.'],['Decorative Glass','Patterned and decorative lites replaced or swapped for a new look.'],['Privacy Glass','Obscure and frosted options that let light in without the view.'],['Break-In Damage','Glass broken in a break-in replaced quickly so your home is secure.'],['Foggy Door Glass','Moisture inside a door glass unit means a failed seal. We replace the unit.']]},
+    shower:{h1:'Shower Door Repair & Install',title:'Shower Glass Repair & Replacement in Dallas–Fort Worth, TX | American Glass Solutions',img:'shower-frameless.webp',service:'Shower Door / Enclosure',
+      desc:'Broken, leaking or outdated shower glass? We repair and replace shower doors and install frameless and semi-frameless enclosures.',
+      checks:['Broken Shower Glass','Frameless Shower Doors','Semi-Frameless Enclosures','Shower Door Replacement','Hardware & Hinge Repair','Tub Enclosures'],
+      fixH:'Shower Glass Problems We Fix',fixLead:'We measure your shower, show you the glass and hardware options and give you a clear price.',
+      fix:[['Shattered Shower Door','Tempered shower glass replaced and installed with new seals.'],['Door Will Not Close','Sagging or misaligned doors adjusted or re-hung on new hinges.'],['Leaking Enclosure','Worn seals and sweeps replaced to keep water in the shower.'],['Frameless Upgrade','Replace an old framed shower with clean frameless glass.'],['Tub Enclosures','Sliding and hinged glass enclosures for bathtubs.'],['Hardware Repair','Handles, hinges, clips and rollers repaired or replaced.']]}
+  };
+  var ALLOW=('glass window windows repair repairs replacement replace replacing broken cracked shattered fix door doors sliding slider patio shower showers '+
+    'front entry sidelight home house residential commercial storefront pane panes double single foggy emergency same day service services company companies '+
+    'near me local in dallas plano frisco mckinney garland richardson arlington irving tx texas dfw frameless enclosure enclosures mirror french installation install installers and for of the my a').split(' ');
+  function q(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);if(!m)return '';try{return decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){return ''}}
+  function cleanKw(k){
+    k=(k||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+    if(!k||k.length>34)return '';
+    var w=k.split(' ');
+    for(var i=0;i<w.length;i++){ if(ALLOW.indexOf(w[i])<0) return ''; }
+    return w.map(function(x){return (x==='tx'||x==='dfw')?x.toUpperCase():x.charAt(0).toUpperCase()+x.slice(1)}).join(' ');
+  }
+  function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+  try{
+    var key=q('s').toLowerCase(), v=V.hasOwnProperty(key)?V[key]:null, kw=cleanKw(q('kw'));
+    if(v){
+      document.title=v.title;
+      set('lp-h1',v.h1); set('lp-desc',v.desc); set('lp-fix-h',v.fixH); set('lp-fix-lead',v.fixLead);
+      var hero=document.getElementById('lp-hero'); if(hero)hero.style.setProperty('--hero-img','url('+IMG+v.img+')');
+      var ul=document.getElementById('lp-checks');
+      if(ul){ul.textContent='';v.checks.forEach(function(c){var li=document.createElement('li');li.innerHTML='<span class="ck"><svg><use href="#i-check"/></svg></span>';li.appendChild(document.createTextNode(c));ul.appendChild(li);});}
+      var g=document.getElementById('lp-fix-grid');
+      if(g){g.textContent='';v.fix.forEach(function(f,i){var d=document.createElement('div');d.className='fx';var n=document.createElement('span');n.className='num';n.textContent=(i<9?'0':'')+(i+1);var h=document.createElement('h3');h.textContent=f[0];var p=document.createElement('p');p.textContent=f[1];d.appendChild(n);d.appendChild(h);d.appendChild(p);g.appendChild(d);});}
+      document.querySelectorAll('select[name=service]').forEach(function(sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===v.service){sel.selectedIndex=i;break;}}});
+      document.querySelectorAll('.lp-f-cat').forEach(function(e){e.value=key});
+    }
+    if(kw){ set('lp-h1',kw); }
+    var rawKw=(q('kw')||'').replace(/[^a-zA-Z0-9 ]/g,' ').slice(0,60);
+    document.querySelectorAll('.lp-f-kw').forEach(function(e){e.value=rawKw});
+    var gc=(q('gclid')||'').replace(/[^A-Za-z0-9_\-]/g,'').slice(0,200);
+    document.querySelectorAll('.lp-f-gclid').forEach(function(e){e.value=gc});
+  }catch(e){}
+  document.documentElement.className=document.documentElement.className.replace(' lp-pending','');
+})();
+
 // Header date line (business hours in Central Time: Sun-Thu 8-6, Fri 8-3, Sat closed)
 (function(){
   var now=new Date(), ct;

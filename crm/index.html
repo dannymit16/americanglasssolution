@@ -173,7 +173,7 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
 <script>
 (function(){
   'use strict';
-  var VERSION='2026-12-02.11';
+  var VERSION='2026-12-03.1';
   function lpParam(u,k){try{var v=new URL(u).searchParams.get(k)||'';return /^\{/.test(v)?'':v;}catch(e){return '';}}
   // Self-update: GitHub Pages caches the page for a few minutes, so check for a newer build and reload once.
   (function(){try{
@@ -278,7 +278,8 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
     }).catch(function(e){
       $('notice').textContent='';
       var m=document.createElement('div');m.className='msg err';
-      m.textContent=(e.status===401||e.status===403)?'CallRail rejected the API key ('+e.status+'). Tap "יציאה" and paste the key again.':'Error loading from CallRail: '+e.message;
+      if(e.status===401){clearKey();try{history.replaceState(null,'',location.pathname)}catch(x){}clearInterval(timer);leads=[];$('a2hs').classList.add('hide');start();$('loginmsg').textContent='המפתח שהיה שמור במכשיר הזה כבר לא תקף ב-CallRail. הדבק מפתח חדש.';return;}
+      m.textContent=e.status===403?'CallRail rejected the API key (403). גלול לתחתית, לחץ "נתק את המכשיר הזה" והדבק מפתח חדש.':'Error loading from CallRail: '+e.message;
       $('notice').appendChild(m);
     });
   }

@@ -173,7 +173,7 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
 <script>
 (function(){
   'use strict';
-  var VERSION='2026-12-03.1';
+  var VERSION='2026-12-17.1';
   function lpParam(u,k){try{var v=new URL(u).searchParams.get(k)||'';return /^\{/.test(v)?'':v;}catch(e){return '';}}
   // Self-update: GitHub Pages caches the page for a few minutes, so check for a newer build and reload once.
   (function(){try{
@@ -223,7 +223,7 @@ body:has(#login:not(.hide)){background:var(--pat),linear-gradient(160deg,#0b1d4d
     if(v==='yesterday'){var y=addDays(today,-1);return {from:y,to:y}}
     if(v==='7')return {from:addDays(today,-6),to:today};
     if(v==='30')return {from:addDays(today,-29),to:today};
-    if(v==='all')return {from:'2015-01-01',to:today};
+    if(v==='all')return {from:addDays(today,-540),to:today};
     if(v==='custom'){var f=$('from').value||today,t=$('to').value||today;if(f>t){var x=f;f=t;t=x}return {from:f,to:t}}
     return {from:LAUNCH,to:today};
   }

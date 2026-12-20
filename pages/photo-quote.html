@@ -502,6 +502,26 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
   if(CAT) applyCat(CAT,false);
   var rawKw=(q('kw')||'').replace(/[^a-zA-Z0-9 ]/g,' ').slice(0,60);
 
+  // Headline mirrors the actual search term, so the page matches the ad word for word.
+  var ALLOW=('glass window windows repair repairs replacement replace replacing broken cracked shattered fix fixing door doors sliding slider patio shower showers '+
+    'front entry sidelight sidelights home house residential commercial storefront store pane panes double single foggy fogged cloudy insulated emergency same day '+
+    'service services company companies near me local in dallas plano frisco mckinney garland richardson arlington irving carrollton lewisville denton allen mesquite '+
+    'rowlett prairie grand tx texas dfw frameless semi enclosure enclosures mirror mirrors table top tops french office business install installation installers '+
+    'and for of the my a new upgrade').split(' ');
+  function cleanKw(k){
+    k=(k||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+    if(!k||k.length>38)return '';
+    var w=k.split(' ');
+    for(var i=0;i<w.length;i++){ if(ALLOW.indexOf(w[i])<0) return ''; }
+    return w.map(function(x){return (x==='tx'||x==='dfw')?x.toUpperCase():x.charAt(0).toUpperCase()+x.slice(1)}).join(' ');
+  }
+  var niceKw=cleanKw(rawKw);
+  if(niceKw){
+    $('m-h1').childNodes[0].nodeValue=niceKw+'?';
+    $('d-h1').childNodes[0].nodeValue=niceKw+'?';
+    setText('cardh',niceKw+' - Price by Text');
+  }
+
   // ---- The moving step headline ----
   function ticker(ids){
     var box=$(ids[0]), track=$(ids[1]), prev=$(ids[2]), next=$(ids[3]), dots=$(ids[4]);

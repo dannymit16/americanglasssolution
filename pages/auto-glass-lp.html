@@ -301,13 +301,36 @@ footer{background:#0f1216;color:#9aa3b0;padding:30px 0;font-size:14px;text-align
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){
-  var q=new URLSearchParams(location.search), kw=(q.get('kw')||'').slice(0,60), g=q.get('gclid')||'';
+  var q=new URLSearchParams(location.search), kw=(q.get('kwd')||q.get('kw')||'').replace(/[+_]/g,' ').slice(0,60), g=q.get('gclid')||'';
   try{ if(g) sessionStorage.setItem('ags_gclid',g); g=g||sessionStorage.getItem('ags_gclid')||''; }catch(_){}
   document.getElementById('f-kw').value=kw; document.getElementById('f-gclid').value=g;
-  var k=kw.toLowerCase(), a=document.getElementById('h1a');
-  if(/windshield/.test(k)) a.textContent=/rear|back/.test(k)?'Rear Windshield':'Windshield';
-  else if(/window|door|side/.test(k)) a.textContent='Car Window';
-  else if(/auto glass|car glass/.test(k)) a.textContent='Auto Glass';
+  var k=kw.toLowerCase(), a=document.getElementById('h1a'), h=document.getElementById('h1'), d=document.querySelector('.hero .desc'), sel=document.getElementById('f-glass');
+  // [test, headline text, phrase for description, glass option to preselect]
+  var map=[
+    [/driver/,'Driver Side Window','driver side window','Driver side window'],
+    [/passenger/,'Passenger Side Window','passenger side window','Passenger side window'],
+    [/sun ?roof|moon ?roof/,'Sunroof Glass','sunroof glass','Sunroof glass'],
+    [/quarter|vent/,'Quarter Glass','quarter glass','Quarter / vent glass'],
+    [/(rear|back).*(windshield|windscreen)/,'Rear Windshield','rear windshield','Rear windshield'],
+    [/back glass|rear glass/,'Back Glass','back glass','Rear windshield'],
+    [/door/,'Car Door Glass','car door glass',''],
+    [/side window|side glass/,'Side Window','side window',''],
+    [/broken.*window/,'Broken Car Window','broken car window',''],
+    [/truck.*(windshield|windscreen)/,'Truck Windshield','truck windshield','Front windshield'],
+    [/front.*(windshield|windscreen)/,'Front Windshield','front windshield','Front windshield'],
+    [/windshield|windscreen/,'Windshield','windshield','Front windshield'],
+    [/(car|auto|vehicle|truck|suv).*window/,'Car Window','car window',''],
+    [/car glass/,'Car Glass','car glass',''],
+    [/auto glass/,'Auto Glass','auto glass','']
+  ];
+  for(var i=0;i<map.length;i++){ if(map[i][0].test(k)){
+    a.textContent=map[i][1];
+    var city=/fort worth/.test(k)?'Fort Worth':(/dallas/.test(k)?'Dallas':'Dallas–Fort Worth');
+    h.lastChild.textContent=' Replacement in '+city;
+    d.textContent='Need your '+map[i][2]+' replaced? Send us your car\'s year, make and model and we\'ll text you a price, or call and talk to us now.';
+    if(map[i][3]&&sel){ for(var j=0;j<sel.options.length;j++){ if(sel.options[j].text===map[i][3]){ sel.selectedIndex=j; break; } } }
+    document.title=map[i][1]+' Replacement in '+city+' | AGS Auto Glass';
+    break; } }
 })();
 
 (function(){

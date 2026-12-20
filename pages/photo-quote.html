@@ -456,6 +456,19 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
 
   var CAT=(q('s')||'').toLowerCase();
   if(!V.hasOwnProperty(CAT)) CAT='';
+  // An ad group can cover more than one kind of glass, so let the search term refine the category.
+  (function(){
+    var k=(q('kw')||'').toLowerCase();
+    if(!k) return;
+    var rules=[['foggy','foggy'],['fogged','foggy'],['cloudy','foggy'],['double pane','foggy'],['insulated glass','foggy'],
+      ['shower','shower'],['tub enclosure','shower'],['frameless','shower'],
+      ['sliding','patio'],['patio','patio'],['slider','patio'],
+      ['french door','door'],['front door','door'],['entry door','door'],['sidelight','door'],
+      ['storefront','commercial'],['store front','commercial'],['commercial','commercial'],['office','commercial'],['business','commercial'],
+      ['mirror','mirror'],['table top','mirror'],['tabletop','mirror'],
+      ['window','window'],['glass','CAT']];
+    for(var i=0;i<rules.length;i++){ if(k.indexOf(rules[i][0])>-1){ if(rules[i][1]!=='CAT') CAT=rules[i][1]; return; } }
+  })();
 
   function setText(id,t){var e=$(id); if(e) e.textContent=t;}
   function applyCat(k,fromChip){

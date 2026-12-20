@@ -59,6 +59,7 @@ header{position:sticky;top:0;z-index:50;background:var(--dark);border-bottom:1px
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,25,31,.96) 0%,rgba(21,25,31,.88) 55%,rgba(21,25,31,.76) 100%),url(../images/broken-window.webp) center/cover}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"intro form" "trust form";grid-template-rows:auto 1fr;column-gap:44px;row-gap:0;align-items:start}
 .intro{grid-area:intro}.fcard{grid-area:form}.trust{grid-area:trust}
+.mhead{display:none;grid-area:mhead}
 .hero .wrap>*{min-width:0}
 .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:500;margin:0 8px 10px 0}
 .stars{color:var(--gold);letter-spacing:2px}
@@ -94,7 +95,8 @@ header{position:sticky;top:0;z-index:50;background:var(--dark);border-bottom:1px
 .drop.small b{font-size:16px}
 .drop.small span{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}
+.thumb button{width:24px;height:24px;font-size:15px}
 .thumbs:empty{display:none}
 .thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eef2f6;border:1.5px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover}
@@ -144,8 +146,10 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
 .sticky .btn{font-size:17px;padding:13px 8px}
 
 @media(max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"intro" "form" "trust";row-gap:20px}
-  .trust .checks{margin-top:6px}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"mhead" "form" "intro" "trust";row-gap:18px}
+  .mhead{display:block}
+  .intro .mobile-hide{display:none}
+  .trust .checks{margin-top:0}
   .grid3{grid-template-columns:1fr}
 }
 @media(max-width:640px){
@@ -155,15 +159,51 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
   .hcall{font-size:18px;padding:10px 14px}
   .logo img{height:46px;width:46px}
   .hbar{height:62px}
-  .hero{padding:22px 0 44px}
+  .hero{padding:14px 0 40px}
   .hero h1{margin:6px 0 8px;font-size:31px}
-  .drop{min-height:112px}
+  .drop{min-height:104px}
+  .hbar{height:56px}
+  .logo img{height:40px;width:40px}
+  .fcard{padding:16px 14px 16px}
+  .fcard h2{font-size:21px}
+  .tick-s{min-height:54px;padding:10px 42px 10px 12px}
+  .tick-s p{font-size:14.5px}
+  .fnote{margin:5px 0 10px}
+  .step{margin:10px 0 7px;font-size:15px}
+  .badges{gap:16px;padding:10px 16px}
   .hero p.desc{font-size:16.5px}
   .pills{display:none}
   .fcard{padding:20px 16px 18px}
   .sticky{display:grid}
   .strip ul{font-size:14.5px;gap:10px 22px}
 }
+
+/* MOBILE HEAD: one short H1 line + the moving step ticker, directly above the form */
+.mhead h1{color:#fff;font-size:23px;line-height:1.1;font-weight:800;margin:0 0 9px}
+.mhead h1 b{color:var(--blue);font-weight:inherit;display:block}
+.tick{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);border-radius:12px;overflow:hidden}
+.tick-win{overflow:hidden}
+.tick-track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.tick-s{flex:0 0 100%;display:flex;align-items:center;gap:12px;padding:13px 44px 13px 14px;min-height:62px}
+.tick-n{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--hd);font-weight:800;font-size:15px;flex:none}
+.tick-s p{color:#fff;font-size:15.5px;font-weight:500;line-height:1.3;margin:0}
+.tick-s p b{color:var(--gold)}
+.tick-a{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.tick-a:hover{background:rgba(255,255,255,.28)}
+.tick-prev{left:6px;display:none}
+.tick-next{right:6px}
+.tick.manual .tick-prev{display:grid}
+.tick.manual .tick-s{padding-left:44px}
+.tick-dots{display:flex;gap:5px;justify-content:center;padding:0 0 8px}
+.tick-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);display:block}
+.tick-dots i.on{background:var(--blue);width:16px;border-radius:3px}
+.intro .tick{margin:20px 0 24px;max-width:540px}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
+.chips button{font:inherit;font-size:14px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer;transition:.12s}
+.chips button:hover{border-color:#9fc0ff}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -189,30 +229,64 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
 <main id="top">
 <section class="hero">
   <div class="wrap">
+    <div class="mhead">
+      <h1 id="m-h1">Broken Glass?<b id="m-h1b">Send a Photo. Get a Price by Text.</b></h1>
+      <div class="tick" id="tick">
+        <div class="tick-win"><div class="tick-track" id="ticktrack">
+          <div class="tick-s"><span class="tick-n">1</span><p>Snap a photo of the broken glass &mdash; <b>no measuring needed</b></p></div>
+          <div class="tick-s"><span class="tick-n">2</span><p>A glass pro prices it and <b>texts you back in minutes</b></p></div>
+          <div class="tick-s"><span class="tick-n">3</span><p>Watch for our text &mdash; <b>your price, no sales visit</b></p></div>
+          <div class="tick-s"><span class="tick-n">4</span><p>Like it? Reply and we <b>book your install</b></p></div>
+          <div class="tick-s"><span class="tick-n">5</span><p>We measure on site if needed, then fit your new glass</p></div>
+        </div></div>
+        <button class="tick-a tick-prev" id="tickprev" type="button" aria-label="Previous step">&#8249;</button>
+        <button class="tick-a tick-next" id="ticknext" type="button" aria-label="Next step">&#8250;</button>
+        <div class="tick-dots" id="tickdots" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <div class="intro">
       <div class="pills">
         <span class="pill"><span class="stars">★★★★★</span> Rated 4.8 Stars on Google</span>
         <span class="pill"><svg class="ico"><use href="#i-clock"/></svg> Dallas–Fort Worth · Free Estimates</span>
       </div>
-      <h1>Broken Glass?<span>Send a Photo. Get a Price by Text.</span></h1>
-      <p class="desc">Skip the phone tag. Snap a photo of the damage, add your number, and a glass pro texts you a price. <b id="eta" style="color:#fff">Usually within minutes.</b></p>
+      <h1 class="mobile-hide" id="d-h1">Broken Glass?<span id="d-h1b">Send a Photo. Get a Price by Text.</span></h1>
+      <p class="desc" id="lp-desc">Skip the phone tag. Snap a photo of the damage, add your number, and a glass pro texts you a price. <b id="eta" style="color:#fff">Usually within minutes.</b></p>
+      <div class="mobile-hide">
+      <div class="tick" id="tickD">
+        <div class="tick-win"><div class="tick-track" id="ticktrackD">
+          <div class="tick-s"><span class="tick-n">1</span><p>Snap a photo of the broken glass &mdash; <b>no measuring needed</b></p></div>
+          <div class="tick-s"><span class="tick-n">2</span><p>A glass pro prices it and <b>texts you back in minutes</b></p></div>
+          <div class="tick-s"><span class="tick-n">3</span><p>Watch for our text &mdash; <b>your price, no sales visit</b></p></div>
+          <div class="tick-s"><span class="tick-n">4</span><p>Like it? Reply and we <b>book your install</b></p></div>
+          <div class="tick-s"><span class="tick-n">5</span><p>We measure on site if needed, then fit your new glass</p></div>
+        </div></div>
+        <button class="tick-a tick-prev" id="tickprevD" type="button" aria-label="Previous step">&#8249;</button>
+        <button class="tick-a tick-next" id="ticknextD" type="button" aria-label="Next step">&#8250;</button>
+        <div class="tick-dots" id="tickdotsD" aria-hidden="true"></div>
+      </div>
+      </div>
     </div>
 
     <div class="fcard" id="quote">
       <form id="pq" novalidate>
-        <h2>Get Your Price by Text</h2>
+        <h2 id="cardh">Get Your Price by Text</h2>
         <p class="fnote"><b>●</b> Free · No obligation · Takes 30 seconds</p>
 
-        <div class="step"><i>1</i>Add a photo of the glass <small>(up to 3)</small></div>
+        <div class="step"><i>1</i><span id="stepphoto">Add photos of the glass</span> <small>(up to 10)</small></div>
         <div class="thumbs" id="thumbs" aria-live="polite"></div>
         <label class="drop" id="drop" for="photo">
           <svg aria-hidden="true"><use href="#i-camera"/></svg>
           <b id="droptxt">Take or Upload a Photo</b>
-          <span>Stand back so we can see the whole window or door</span>
+          <span id="dropsub">One wide shot, plus a close-up of the damage. Add a photo for each piece of glass.</span>
         </label>
         <input class="vh" id="photo" type="file" accept="image/*" multiple>
+        <input type="hidden" id="problem" value="">
 
-        <div class="step"><i>2</i>Where should we text your price?</div>
+        <div class="step"><i>2</i>What needs fixing?</div>
+        <div class="chips" id="chips" role="group" aria-label="Type of glass"></div>
+
+        <div class="step"><i>3</i>Where should we text your price?</div>
         <label class="vh" for="phone">Mobile phone number</label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number *" required>
 
@@ -286,7 +360,7 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
     <h2>Find Out the Price Before Anyone Comes Out</h2>
     <p>One photo and your number is all we need to get started.</p>
     <div class="row">
-      <a class="btn btn-blue" href="#quote"><svg class="ico"><use href="#i-camera"/></svg>Send a Photo</a>
+      <a class="btn btn-blue" href="#top"><svg class="ico"><use href="#i-camera"/></svg>Send a Photo</a>
       <a class="btn btn-ghost" href="tel:4699723568"><svg class="ico"><use href="#i-phone"/></svg>Call (469) 972-3568</a>
     </div>
   </div>
@@ -317,7 +391,7 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
 </footer>
 
 <div class="sticky" id="sticky">
-  <a class="btn btn-blue" href="#quote"><svg class="ico"><use href="#i-camera"/></svg>Send Photo</a>
+  <a class="btn btn-blue" href="#top"><svg class="ico"><use href="#i-camera"/></svg>Send Photo</a>
   <a class="btn btn-ghost" href="tel:4699723568"><svg class="ico"><use href="#i-phone"/></svg>Call</a>
 </div>
 
@@ -325,23 +399,115 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
 (function(){
   var ENDPOINT='https://fuvneveypgdggoaxhekn.supabase.co/functions/v1/ags-photo-lead';
   // Google Ads conversion for a sent photo quote. Set to 'AW-18242998603/<label>' once the conversion action exists.
-  var ADS_CONVERSION='';
-  var MAX=3, live=/(^|\.)americanglasssolution\.com$/.test(location.hostname);
+  var ADS_CONVERSION='AW-18242998603/1GXXCN_Gq9AdEMui-PpD';
+  var MAX=10, live=/(^|\.)americanglasssolution\.com$/.test(location.hostname);
   var $=function(id){return document.getElementById(id)};
   var form=$('pq'), input=$('photo'), thumbs=$('thumbs'), drop=$('drop'), phone=$('phone'), err=$('ferr'), send=$('send');
   var photos=[]; // {blob, url}
-
-  function q(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);if(!m)return '';try{return decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){return ''}}
 
   // Business hours in Central Time: Sun-Thu 8-6, Fri 8-3, Sat closed.
   var open=true;
   try{
     var ct=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
-    var h=ct.getHours()+ct.getMinutes()/60, d=ct.getDay();
-    open=(d>=0&&d<=4&&h>=8&&h<18)||(d===5&&h>=8&&h<15);
+    var hh=ct.getHours()+ct.getMinutes()/60, dd=ct.getDay();
+    open=(dd>=0&&dd<=4&&hh>=8&&hh<18)||(dd===5&&hh>=8&&hh<15);
   }catch(e){}
+  var etaText=open?'Usually within 15 minutes.':'Send it now and we text you as soon as we open.';
+
+  // ---- Categories: the campaign/keyword decides what the visitor sees (?s=) ----
+  var V={
+    window:{h1:'Broken Window?',h1b:'Send a Photo. Get a Price by Text.',card:'Window Price by Text',
+      title:'Broken Window Repair Price by Photo | Dallas-Fort Worth | American Glass Solutions',
+      desc:'Broken or cracked window? Send a photo instead of waiting for an estimator. A glass pro prices it and texts you back.',
+      photo:'Add photos of the window',sub:'One wide shot of the window, plus a close-up of the damage',label:'Broken / cracked window'},
+    foggy:{h1:'Foggy Windows?',h1b:'Send a Photo. Get a Price by Text.',card:'Foggy Glass Price by Text',
+      title:'Foggy Double-Pane Glass Replacement Price by Photo | DFW | American Glass Solutions',
+      desc:'Fog between the panes means the seal failed. Send a photo and we text you a price to replace the glass unit.',
+      photo:'Add photos of the foggy glass',sub:'One wide shot of the window, plus a close-up of the fogging',label:'Foggy / failed double pane'},
+    patio:{h1:'Sliding Door Glass?',h1b:'Send a Photo. Get a Price by Text.',card:'Sliding Door Price by Text',
+      title:'Sliding Glass Door Repair Price by Photo | Dallas-Fort Worth | American Glass Solutions',
+      desc:'Broken, cracked or foggy sliding patio door? Send a photo and a glass pro texts you a price for the panel.',
+      photo:'Add photos of the sliding door',sub:'One wide shot of the whole door, plus a close-up of the damage',label:'Sliding / patio door glass'},
+    shower:{h1:'Shower Glass?',h1b:'Send a Photo. Get a Price by Text.',card:'Shower Glass Price by Text',
+      title:'Shower Door & Glass Price by Photo | Dallas-Fort Worth | American Glass Solutions',
+      desc:'Broken, leaking or dated shower glass? Send a photo and we text you a price to repair or replace it.',
+      photo:'Add photos of the shower',sub:'One wide shot of the whole shower, plus a close-up of the problem',label:'Shower door / enclosure'},
+    door:{h1:'Door Glass Broken?',h1b:'Send a Photo. Get a Price by Text.',card:'Door Glass Price by Text',
+      title:'Front Door & Sidelight Glass Price by Photo | DFW | American Glass Solutions',
+      desc:'Front door, French door or sidelight glass broken? Send a photo and a glass pro texts you a price.',
+      photo:'Add photos of the door',sub:'One wide shot of the door, plus a close-up of the glass',label:'Front / French door glass'},
+    commercial:{h1:'Business Glass?',h1b:'Send a Photo. Get a Price by Text.',card:'Commercial Glass Price by Text',
+      title:'Commercial Storefront & Office Glass Price by Photo | DFW | American Glass Solutions',
+      desc:'Storefront glass, office windows and commercial doors. Send a photo and we text you a price, same day where we can.',
+      photo:'Add photos of the storefront or door',sub:'One wide shot of the storefront, plus a close-up of the damage',label:'Commercial / storefront glass'},
+    mirror:{h1:'Mirror or Table Glass?',h1b:'Send a Photo. Get a Price by Text.',card:'Mirror Price by Text',
+      title:'Custom Mirror & Table Glass Price by Photo | DFW | American Glass Solutions',
+      desc:'Mirrors, table tops and shelving cut to size. Send a photo and we text you a price.',
+      photo:'Add photos of the mirror or glass',sub:'A wide shot of the space, plus a close-up if something is broken',label:'Mirror / table top'},
+    upgrade:{h1:'Upgrading Your Glass?',h1b:'Send a Photo. Get a Price by Text.',card:'Replacement Price by Text',
+      title:'Glass Replacement & Upgrade Price by Photo | DFW | American Glass Solutions',
+      desc:'Nothing broken, just ready for new glass? Send a photo of what you have and we text you a price to replace it.',
+      photo:'Add photos of the glass',sub:'One wide shot of the whole opening, plus a close-up',label:'Replacing / upgrading glass'}
+  };
+  var CHIPS=[['window','Broken window'],['foggy','Foggy glass'],['patio','Sliding door'],['shower','Shower glass'],
+             ['door','Front / French door'],['commercial','Storefront / business'],['mirror','Mirror / table top'],['upgrade','Just upgrading']];
+
+  function q(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);if(!m)return '';try{return decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){return ''}}
+
+  var CAT=(q('s')||'').toLowerCase();
+  if(!V.hasOwnProperty(CAT)) CAT='';
+
+  function setText(id,t){var e=$(id); if(e) e.textContent=t;}
+  function applyCat(k,fromChip){
+    var v=V[k];
+    $('problem').value=v?v.label:'';
+    if(v){
+      setText('m-h1b',v.h1b); setText('d-h1b',v.h1b); setText('cardh',v.card);
+      $('m-h1').childNodes[0].nodeValue=v.h1;
+      $('d-h1').childNodes[0].nodeValue=v.h1;
+      setText('dropsub',v.sub);
+      if(!photos.length) setText('stepphoto',v.photo);
+      if(!fromChip){ document.title=v.title; setText('lp-desc2',v.desc); var d=$('lp-desc'); if(d){d.innerHTML=''; d.appendChild(document.createTextNode(v.desc+' ')); var b=document.createElement('b'); b.id='eta'; b.style.color='#fff'; b.textContent=etaText; d.appendChild(b);} }
+    }
+    var btns=$('chips').children;
+    for(var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-k')===k?'true':'false');
+  }
+
+  // build chips
+  (function(){
+    var c=$('chips');
+    CHIPS.forEach(function(x){
+      var b=document.createElement('button'); b.type='button'; b.setAttribute('data-k',x[0]);
+      b.setAttribute('aria-pressed','false'); b.textContent=x[1];
+      b.onclick=function(){ CAT=x[0]; applyCat(x[0],true); };
+      c.appendChild(b);
+    });
+  })();
+
   $('openline').textContent=(open?'We Are Open Now':'Send Your Photo Anytime')+' \u00b7 Photo Quotes by Text';
-  $('eta').textContent=open?'Usually within 15 minutes.':'Send it now and we text you as soon as we open.';
+  $('eta').textContent=etaText;
+  if(CAT) applyCat(CAT,false);
+  var rawKw=(q('kw')||'').replace(/[^a-zA-Z0-9 ]/g,' ').slice(0,60);
+
+  // ---- The moving step headline ----
+  function ticker(ids){
+    var box=$(ids[0]), track=$(ids[1]), prev=$(ids[2]), next=$(ids[3]), dots=$(ids[4]);
+    if(!box) return;
+    var n=track.children.length, i=0, timer=null, manual=false;
+    for(var k=0;k<n;k++) dots.appendChild(document.createElement('i'));
+    function go(j,byHand){
+      i=(j+n)%n;
+      track.style.transform='translateX(-'+(i*100)+'%)';
+      for(var k=0;k<n;k++) dots.children[k].className=(k===i?'on':'');
+      if(byHand && !manual){ manual=true; box.className='tick manual'; }
+    }
+    function start(){ if(timer) clearInterval(timer); timer=setInterval(function(){ go(i+1,false); },3600); }
+    next.onclick=function(){ go(i+1,true); start(); };
+    prev.onclick=function(){ go(i-1,true); start(); };
+    go(0,false); start();
+  }
+  ticker(['tick','ticktrack','tickprev','ticknext','tickdots']);
+  ticker(['tickD','ticktrackD','tickprevD','ticknextD','tickdotsD']);
 
   function showErr(html){err.innerHTML=html;err.style.display='block';}
   function clearErr(){err.style.display='none';err.textContent='';}
@@ -376,6 +542,7 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
     drop.style.display=full?'none':'';
     drop.className='drop'+(photos.length?' small':'');
     $('droptxt').textContent=photos.length?'Add Another Photo':'Take or Upload a Photo';
+    $('stepphoto').textContent=photos.length?('Photos added ('+photos.length+' of '+MAX+')'):(V[CAT]&&V[CAT].photo?V[CAT].photo:'Add photos of the glass');
   }
 
   input.addEventListener('change',function(){
@@ -425,9 +592,10 @@ footer .ph{color:#fff;font-family:var(--hd);font-weight:800;font-size:24px;displ
 
     var fd=new FormData();
     fd.append('phone',dg); fd.append('name',$('name').value); fd.append('note',$('note').value); fd.append('company',$('company').value);
-    fd.append('kw',(q('kw')||'').replace(/[^a-zA-Z0-9 ]/g,' ').slice(0,60));
+    fd.append('kw',rawKw);
     fd.append('gclid',(q('gclid')||'').replace(/[^A-Za-z0-9_\-]/g,'').slice(0,200));
     fd.append('page',location.pathname);
+    fd.append('problem',$('problem').value||CAT);
     photos.forEach(function(p,i){fd.append('photo',p.blob,'photo'+(i+1)+'.jpg');});
 
     send.disabled=true; $('sendtxt').textContent='Sending your photo\u2026';

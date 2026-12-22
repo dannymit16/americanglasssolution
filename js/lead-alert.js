@@ -20,7 +20,7 @@
           cat: v(f, 'lp_category'), kw: v(f, 'keyword') || q.get('kwd') || q.get('kw') || '',
           gclid: (v(f, 'gclid') || gclid) ? 'yes' : '',
           page: location.pathname.replace(/^\/(pages\/)?/, '').replace(/\.html$/, '') || 'home',
-          hp: hp && (hp.checked || hp.value) ? '1' : ''
+          hp: hp && (hp.type === 'checkbox' ? hp.checked : hp.value) ? '1' : ''
         };
         var body = JSON.stringify(data);
         if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([body], { type: 'text/plain' }))) return;

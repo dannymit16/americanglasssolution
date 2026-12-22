@@ -374,12 +374,18 @@ function gtag_report_conversion(url) {
         <a href="tel:4699723568" style="color:var(--navy)">(469) 972-3568</a>
       </div>
     </div>
-    <form class="qform reveal" onsubmit="event.preventDefault();alert('Thanks! We will call you shortly.');">
-      <input type="text" placeholder="Enter Your Name" aria-label="Your Name" required/>
-      <input type="email" placeholder="Enter Your Email" aria-label="Your Email" required/>
-      <input type="tel" placeholder="Enter Phone Number" aria-label="Phone Number" required/>
-      <input type="text" placeholder="Zip" aria-label="Zip Code"/>
-      <textarea placeholder="What needs fixing?" aria-label="What needs fixing"></textarea>
+    <form class="qform reveal" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="2641d9f0-4bfc-4d26-b3a5-7cc4f35d8b01">
+      <input type="hidden" name="subject" value="New AGS Lead - Dallas landing page">
+      <input type="hidden" name="from_name" value="AGS Website">
+      <input type="hidden" name="redirect" value="https://americanglasssolution.com/pages/estimate-thank-you.html">
+      <input type="hidden" name="lp_category" value="dallas-landing">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="text" name="name" placeholder="Enter Your Name" aria-label="Your Name" autocomplete="name" required/>
+      <input type="email" name="email" placeholder="Enter Your Email" aria-label="Your Email" autocomplete="email"/>
+      <input type="tel" name="phone" placeholder="Enter Phone Number" aria-label="Phone Number" autocomplete="tel" required/>
+      <input type="text" name="zip" placeholder="Zip" aria-label="Zip Code" inputmode="numeric" autocomplete="postal-code"/>
+      <textarea name="message" placeholder="What needs fixing?" aria-label="What needs fixing"></textarea>
       <button type="submit" class="submitbtn">Request My Free Quote</button>
     </form>
   </div>
@@ -473,5 +479,6 @@ setInterval(()=>swapReviews(1), 6500);
 </script>
 
 <script type="text/javascript" src="//cdn.callrail.com/companies/732338737/3aa189e7b20a0f0b8189/12/swap.js"></script>
+<script src="/js/lead-alert.js" defer></script>
 </body>
 </html>
